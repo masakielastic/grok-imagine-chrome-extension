@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Grok Imagine Side Panel",
+  "description": "Generate images with xAI Grok Imagine from a Chrome side panel.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "downloads",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://api.x.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src https://api.x.ai; img-src 'self' data: blob: https:;"
+  },
+  "action": {
+    "default_title": "Grok Imagine"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
